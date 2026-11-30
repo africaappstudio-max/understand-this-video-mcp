@@ -1,13 +1,13 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
-  "name": "io.github.africaappstudio-max/understand-this-video",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.shipmonthly/understand-this-video",
   "title": "Understand This Video Plugin",
-  "description": "Let your AI watch and hear a video: key frames, transcript and contact sheet, processed locally.",
+  "description": "Let your AI watch a local video: key frames, transcript, contact sheet. 100% local.",
   "repository": {
-    "url": "https://github.com/africaappstudio-max/video-context-ai-download",
+    "url": "https://github.com/africaappstudio-max/understand-this-video-mcp",
     "source": "github"
   },
   "websiteUrl": "https://understandvideo.shipmonthly.com",
-  "version": "1.2.1",
+  "version": "1.2.8",
   "packages": []
 }
