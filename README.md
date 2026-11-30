@@ -2,33 +2,51 @@
 
 # Understand This Video Plugin
 
-**Let any AI watch and hear a video.** Give Claude, Cursor, Grok Bot or any MCP client a video file on your computer, and it gets back what it can actually read:
+[![Buy: $49 lifetime](https://img.shields.io/badge/Buy-%2449%20lifetime-1d1d1f?style=for-the-badge)](https://checkout.freemius.com/app/41518/plan/72061/licenses/3/) [![Website](https://img.shields.io/badge/Website-understandvideo.shipmonthly.com-0071e3?style=for-the-badge)](https://understandvideo.shipmonthly.com)
 
-- 6–12 **timestamped key frames** (scene changes, duplicates removed, small JPEGs)
-- a **timestamped transcript** (local Whisper)
-- one **contact-sheet image** with all frames in a grid
-- one `context.md` timeline mixing what was shown and what was said
+**Your AI can't watch videos. This fixes it.**
 
-Everything runs **100% on your computer**. Your videos never leave it. This plugin only processes local video files. It does not download videos from the internet. If you have a video online, download or export it first, then give the plugin the file path.
+Drop an mp4 into Claude and it says it can't play video. ChatGPT guesses. Cursor ignores it. So you scrub through it yourself, take screenshots, and type up what was said.
 
-## Price
-**$49 one-time. Lifetime license, up to 3 of your devices.** No subscription.
-Buy: https://understandvideo.shipmonthly.com
+This plugin gives Claude, Cursor, Claude Code, Windsurf, Gemini CLI, VS Code, Cline and any MCP app the two things it needs to actually *understand* a video:
 
-No refunds for change of mind. If it won't work on your computer, email me within 7 days and I'll fix it or refund you.
+- **What was shown:** 6–12 timestamped key frames (scene changes, duplicates removed) plus one contact-sheet image
+- **What was said:** a timestamped transcript of every word (local Whisper)
+- **One `context.md` timeline** mixing both, so the AI can answer "what happens at 1:20?" and quote it back
 
-## Install: pick your app
+Then ask it anything: *"Summarize this lecture with timestamps." "Write the step-by-step guide this screen recording shows." "What went wrong in this bug recording?"*
 
-You need your **license key** (it's in your purchase email). Buy one at https://understandvideo.shipmonthly.com. Works on Mac and Windows.
+- **100% on your computer.** Your videos never get uploaded anywhere.
+- **Mac and Windows.** One installer, no setup.
+- **$49 once. Lifetime. Up to 3 computers.** No subscription.
 
-**Install in 3 steps (no Terminal):**
-1. **Download the installer** for your computer: [Mac](https://github.com/africaappstudio-max/video-context-ai-download/releases/download/v1.2.1/Install-Understand-This-Video-Mac.zip) or [Windows](https://github.com/africaappstudio-max/video-context-ai-download/releases/download/v1.2.1/Install-Understand-This-Video-Windows.bat), then double-click it. *Mac:* if it says the file can't be opened, right-click it, choose **Open**, then **Open** again. *Windows:* if a blue box appears, click **More info**, then **Run anyway**.
-2. **Paste your license key** in the box that pops up (it is in your purchase email). The installer adds everything else for you (ffmpeg, Python, transcript tools).
-3. **Open your AI app.** Claude Desktop, Cursor, Claude Code, Windsurf and Gemini CLI are already connected. Quit and reopen the app, then ask: `Understand this video for me: ~/Desktop/My Video.mp4`.
+👉 **[Get it at understandvideo.shipmonthly.com](https://understandvideo.shipmonthly.com)**
+
+## Install (one line on Mac)
+
+Buy a license at https://understandvideo.shipmonthly.com, then on a Mac open Terminal and paste:
+
+```bash
+curl -fsSL https://understandvideo.shipmonthly.com/install.sh | bash
+```
+
+A box asks for your license key (it's in your purchase email). Paste it, click OK. Done.
+
+**No Terminal?** Download the installer and double-click it: [Mac](https://github.com/africaappstudio-max/video-context-ai-download/releases/latest/download/Install-Understand-This-Video-Mac.zip) or [Windows](https://github.com/africaappstudio-max/video-context-ai-download/releases/latest/download/Install-Understand-This-Video-Windows.bat). *Mac:* if it says the file can't be opened, right-click it, choose **Open**, then **Open** again. *Windows:* if a blue box appears, click **More info**, then **Run anyway**.
+
+The installer adds everything (ffmpeg, Python, speech models) and connects Claude Desktop, Cursor, Claude Code, Windsurf and Gemini CLI for you.
+
+## How to use it
+
+1. Put your video in the Desktop folder **Understand This Video** (the installer creates it).
+2. Quit and reopen your AI app.
+3. Ask: **"Understand my latest video"**, or use the file name: *"Understand demo.mp4"*. You can also paste a full file path.
+
+## Details for each app
 
 The plugin lives in `~/.video-context/app` (Windows: `C:\Users\YOURNAME\.video-context\app`). Details for each app are below and on the [help page](https://understandvideo.shipmonthly.com/help.html). An install log is saved at `~/.video-context/install.log`.
 
-*Advanced:* download [video-context-ai.zip](https://github.com/africaappstudio-max/video-context-ai-download/releases/download/v1.2.1/video-context-ai.zip) and run `bash install.sh` (Mac) or `install.ps1` (Windows).
+*Advanced:* download [video-context-ai.zip](https://github.com/africaappstudio-max/video-context-ai-download/releases/latest/download/video-context-ai.zip) and run `bash install.sh` (Mac) or `install.ps1` (Windows).
 
 **The path the other apps need** (replace YOURNAME with your computer user name):
 - Mac: `/Users/YOURNAME/.video-context/app/bin/understand-this-video-mcp`
@@ -71,7 +89,7 @@ The plugin lives in `~/.video-context/app` (Windows: `C:\Users\YOURNAME\.video-c
 Grok Bot works on its own cloud computer, so it can't use a program on your laptop. You ask the Bot to set the plugin up on *its* computer. It then works on video files you give the Bot (not on files that stay on your laptop, and not on video website links).
 1. Open a chat with your Bot.
 2. Send this message:
-   > Please install the Understand This Video plugin on your own computer: download https://github.com/africaappstudio-max/video-context-ai-download/releases/download/v1.2.1/video-context-ai.zip, unzip it, install ffmpeg if it's missing, then run `pip install .` from the unzipped folder. Then add a command (stdio) MCP server named "Understand This Video" with the command `understand-this-video-mcp`. Ask me for my license key with a secure secret request (never in chat or in the command), then run `understand-this-video activate` with it.
+   > Please install the Understand This Video plugin on your own computer: download https://github.com/africaappstudio-max/video-context-ai-download/releases/latest/download/video-context-ai.zip, unzip it, install ffmpeg if it's missing, then run `pip install .` from the unzipped folder. Then add a command (stdio) MCP server named "Understand This Video" with the command `understand-this-video-mcp`. Ask me for my license key with a secure secret request (never in chat or in the command), then run `understand-this-video activate` with it.
 3. When the Bot asks for the key, enter it in the secure box it shows.
 
 **How to check it works:** ask the Bot "Which tools does Understand This Video have?" It should name `understand_this_video`. Then give it a video file and ask what happens in it.
@@ -117,6 +135,10 @@ Run the installer first. Then open your app's MCP settings file and paste the sa
 
 ## Privacy
 Videos are processed locally. The plugin does not download videos from the internet. The only network call is the license check with Freemius (and a one-time download of the free Whisper speech model). See [PRIVACY.md](PRIVACY.md).
+
+## Listed on
+
+[![africaappstudio-max/understand-this-video-mcp MCP server](https://glama.ai/mcp/servers/africaappstudio-max/understand-this-video-mcp/badges/card.svg)](https://glama.ai/mcp/servers/africaappstudio-max/understand-this-video-mcp)
 
 ## Support
 video@shipmonthly.com
